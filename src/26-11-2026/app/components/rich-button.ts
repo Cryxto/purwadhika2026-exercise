@@ -1,6 +1,6 @@
 import { WebComponent } from "../lib/web-component";
 
-export class RichButton extends HTMLElement {
+export class RichButton extends HTMLButtonElement {
 
 }
 
