@@ -51,7 +51,7 @@ Create a folder with an `index.html` that loads a script, and optionally link it
 <script type="module" src="./main.ts"></script>
 ```
 
-The script can be `.ts` or `.js`. Open it at http://localhost:5173/my-exercise/.
+The script can be `.ts` or `.js`. Open it at http://localhost:5173/my-exercise/. Keep the trailing `/` and leave out `src`, because Vite already serves from inside `src/`. Without the trailing `/` the page is blank (404).
 
 ### Adding a server
 
@@ -79,6 +79,8 @@ Then add `plugins: [react()]` to [vite.config.ts](vite.config.ts) (`import react
 | `src/13-11-2026/` | Object-oriented programming exercises (TS) with the slide screenshots |
 | `src/17-11-2026/` | Algorithm and data structure exercises (TS) with the slide screenshots |
 | `src/19-11-2026/` | TypeScript and Promise exercises (TS) with the slide screenshots |
+| `src/26-11-2026/` | HTML and CSS: a blog preview card, plus a web component experiment |
+| `src/1-12-2026/` | Responsive design: a product preview card (Figma design screenshots included) |
 | `src/demo/` | Example web page and Effect API sharing one schema |
 
 ### 5-11-2026: Array and function exercises
@@ -126,6 +128,34 @@ Then add `plugins: [react()]` to [vite.config.ts](vite.config.ts) (`import react
 | 1 | `mergeStudentsArray(...students)` | Merges arrays of students (`name`, `email`) and removes duplicates by name | Two overlapping lists give 3 unique students |
 | 2 | `swapKV(arrayOfRecords)` | Swaps every property and value in each object | `[{ name: "David", age: 20 }]` returns `[{ David: "name", 20: "age" }]` |
 | 3 | `factorial(n)` | Calculates a factorial with recursion | `5` returns `120` |
+
+### 26-11-2026: HTML and CSS card
+
+Open http://localhost:5173/26-11-2026/ with `pnpm dev`.
+
+[index.html](src/26-11-2026/index.html) is a blog preview card built from [image.png](src/26-11-2026/image.png). It uses fixed pixel sizes on purpose (not responsive), to practice the basics:
+
+- The box model (`width`, `padding`, `border`, `margin`) and centering with `margin: 0 auto`.
+- Stacking with normal flow, and a flex row for the author line.
+- `border-radius`, `box-shadow`, and a picture drawn in CSS with `::before` / `::after` and `position: absolute` instead of a photo.
+- BEM class names such as `card__image` (block, then `__` element).
+
+The [app/](src/26-11-2026/app/) folder is a web component experiment (a small `WebComponent.register` helper and a `RichButton` class). It is not loaded by the page yet, because the `<script>` tag in `index.html` is commented out.
+
+### 1-12-2026: Responsive product card
+
+Open http://localhost:5173/1-12-2026/ with `pnpm dev`.
+
+[index.html](src/1-12-2026/index.html) is the Figma "product preview card" ([exc-1.png](src/1-12-2026/exc-1.png), [exc-1-1.png](src/1-12-2026/exc-1-1.png)): image beside the text on desktop, image above the text on mobile. It is built mobile-first, in four steps (numbered in the code comments):
+
+| Step | What it does |
+| --- | --- |
+| Viewport meta tag | Makes phones use their real width instead of pretending to be about 980px |
+| `box-sizing: border-box` | Makes `width: 50%` include padding and border, so two halves fit |
+| Flexible sizes | `width: 100%` with `max-width`, and `object-fit: cover` on the image |
+| Media query | `@media (min-width: 640px)` switches the card from a column to a row |
+
+To see it change, press **F12**, then **Ctrl+Shift+M** for the device toolbar, and drag the width across 640px. The image is a `placehold.co` placeholder until the real photo is exported from Figma.
 
 ## Tooling
 
