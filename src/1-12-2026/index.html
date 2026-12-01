@@ -1,28 +1,182 @@
+
 <!-- https://www.figma.com/design/VLtlf6F1uCUebVNxMZuH3b/product-preview-card-component?node-id=0-1&p=f -->
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- RESPONSIVE STEP 1: without this line, phones pretend to be ~980px wide and shrink the page. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Montserrat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Product preview card</title>
+    <style>
+      /* RESPONSIVE STEP 2: make `width: 50%` mean "50% including padding and border". */
+      * {
+        box-sizing: border-box;
+      }
+
+      /* ---------- MOBILE FIRST: these rules apply on every screen size ---------- */
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px; /* gap between the card and the screen edge */
+        display: flex;
+        align-items: center; /* vertical centering of the card */
+        justify-content: center; /* horizontal centering of the card */
+        background: hsl(30, 38%, 92%); /* cream */
+        font-family: "Montserrat", sans-serif;
+        color: hsl(212, 21%, 14%); /* near black */
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column; /* stack: image on top, text below */
+        /* RESPONSIVE STEP 3: flexible width. "As wide as possible, but never wider than 327px". */
+        width: 100%;
+        max-width: 327px;
+        overflow: hidden; /* so the image gets the card's rounded corners too */
+        border-radius: 10px;
+        background: white;
+      }
+
+      .card__image {
+        height: 240px; /* on mobile the picture is a wide strip */
+      }
+
+      .card__image img {
+        display: block; /* removes the tiny gap images get under them */
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* fill the box and crop the extra, never stretch */
+      }
+
+      .card__content {
+        padding: 24px;
+      }
+
+      .card__category {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.3em; /* space between letters */
+        text-transform: uppercase;
+        color: hsl(228, 12%, 48%); /* gray */
+      }
+
+      .card__title {
+        margin: 16px 0 0 0;
+        font-family: "Fraunces", serif;
+        font-size: 32px;
+        line-height: 1.1; /* no unit = 1.1 times the font size */
+      }
+
+      .card__text {
+        margin: 16px 0 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: hsl(228, 12%, 48%);
+      }
+
+      .card__prices {
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px; /* space between the two prices */
+      }
+
+      .card__price {
+        font-family: "Fraunces", serif;
+        font-size: 32px;
+        color: hsl(158, 36%, 37%); /* green */
+      }
+
+      .card__old-price {
+        font-size: 13px;
+        text-decoration: line-through;
+        color: hsl(228, 12%, 48%);
+      }
+
+      .card__button {
+        margin-top: 24px;
+        width: 100%;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px; /* space between the cart icon and the label */
+        border: none;
+        border-radius: 8px;
+        background: hsl(158, 36%, 37%);
+        color: white;
+        font-family: inherit; /* buttons do not inherit the font by default */
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .card__button:hover {
+        background: hsl(158, 42%, 18%); /* darker green */
+      }
+
+      /* ---------- BIGGER SCREENS: only applies when the window is 640px wide or more ---------- */
+
+      /* RESPONSIVE STEP 4: a media query. "IF the screen is at least 640px wide, ALSO apply these." */
+      @media (min-width: 640px) {
+        .card {
+          flex-direction: row; /* side by side */
+          max-width: 600px; /* the card may grow bigger now */
+        }
+
+        .card__image {
+          width: 50%;
+          height: auto; /* forget the 240px, stretch to the height of the card */
+        }
+
+        .card__content {
+          width: 50%;
+          padding: 32px; /* more room to breathe */
+        }
+      }
+    </style>
   </head>
   <body>
-    <div>
-      <div><img src="https://placehold.co/400x600" alt="" /></div>
-      <div>
-        <span> Perfume </span>
-        <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h1>
-        <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quisquam minus, nam ab
-          doloribus quod ex cupiditate delectus vero iure ullam eum pariatur facere nihil,
-          beatae quo perferendis vel sapiente dignissimos.
+    <div class="card">
+      <div class="card__image"><img src="https://placehold.co/400x600" alt="" /></div>
+      <div class="card__content">
+        <span class="card__category"> Perfume </span>
+        <h1 class="card__title">Gabrielle Essence Eau De Parfum</h1>
+        <p class="card__text">
+          A floral, solar and voluptuous interpretation composed by Olivier Polge,
+          Perfumer-Creator for the House of CHANEL.
         </p>
-        <div>
-          <div>$149.99</div>
-          <div>$169.99</div>
+        <div class="card__prices">
+          <div class="card__price">$149.99</div>
+          <div class="card__old-price">$169.99</div>
         </div>
-        <button>Add to Cart</button>
+        <button class="card__button">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+          Add to Cart
+        </button>
       </div>
     </div>
   </body>
