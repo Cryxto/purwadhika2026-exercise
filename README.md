@@ -57,14 +57,17 @@ The script can be `.ts` or `.js`. Open it at http://localhost:5173/my-exercise/.
 
 Name the entry file `server.ts` anywhere under `src/`. `pnpm build:api` builds `src/my-api/server.ts` into `dist/server/my-api/server.mjs`. Run it during development with `pnpm exec tsx watch src/my-api/server.ts`.
 
-### Adding React later
+### React
 
-```sh
-pnpm add react react-dom
-pnpm add -D @vitejs/plugin-react @types/react @types/react-dom
-```
+React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite.config.ts](vite.config.ts) for every page. A React exercise is a normal web exercise whose page has a `<div id="root">` and loads a `.tsx` file. [src/3-12-2026/](src/3-12-2026/) is the starter:
 
-Then add `plugins: [react()]` to [vite.config.ts](vite.config.ts) (`import react from "@vitejs/plugin-react"`) and load a `main.tsx` from the page.
+| File | Role |
+| --- | --- |
+| `index.html` | The empty `#root` element and the `<script>` that loads `main.tsx` |
+| `main.tsx` | Starts React: `createRoot(root).render(<App />)` |
+| `App.tsx` | The first component, a counter using `useState` |
+
+Open it at http://localhost:5173/3-12-2026/. Saving a file updates the page without a full reload.
 
 ## Editor
 
@@ -81,6 +84,7 @@ Then add `plugins: [react()]` to [vite.config.ts](vite.config.ts) (`import react
 | `src/19-11-2026/` | TypeScript and Promise exercises (TS) with the slide screenshots |
 | `src/26-11-2026/` | HTML and CSS: a blog preview card, plus a web component experiment |
 | `src/1-12-2026/` | Responsive design: a product preview card (Figma design screenshots included) |
+| `src/3-12-2026/` | React starter (Vite + React 19, TSX) |
 | `src/demo/` | Example web page and Effect API sharing one schema |
 
 ### 5-11-2026: Array and function exercises

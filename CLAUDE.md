@@ -5,7 +5,7 @@ Bootcamp exercises in one pnpm package: Node scripts, browser pages (Vite), back
 ## Layout
 
 - `src/<date>/`, `src/code_challenge_*/`: standalone exercises. Leave them untouched unless asked.
-- `src/<folder>/index.html`: any folder with an `index.html` is a Vite page (vanilla TS/JS; React is not installed yet).
+- `src/<folder>/index.html`: any folder with an `index.html` is a Vite page. It can be vanilla TS/JS or React (`.tsx`; the React plugin is enabled for every page, see `src/3-12-2026/`).
 - `src/<folder>/server.ts`: any file named `server.ts` is a tsdown entry.
 - `src/demo/`: working example (`shared.ts` Schema, `web/` page, `api/` server).
 - `src/index.html`: list of web pages.
