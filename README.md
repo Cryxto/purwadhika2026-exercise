@@ -59,38 +59,13 @@ Name the entry file `server.ts` anywhere under `src/`. `pnpm build:api` builds `
 
 ### React
 
-React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite.config.ts](vite.config.ts) for every page. A React exercise is a normal web exercise whose page has a `<div id="root">` and loads a `.tsx` file. [src/3-12-2026/](src/3-12-2026/) is the first one, a profile business card with a design made in pen.dev ([profile-card.pen](src/3-12-2026/profile-card.pen), reference: [profile-site-concept.png](src/3-12-2026/profile-site-concept.png)).
-
-Open it at http://localhost:5173/3-12-2026/. Swipe the card sideways (or click it, or press Enter / an arrow key while it is focused) to flip it. A faint hint under the card says how. Saving a file updates the page without a full reload.
-
-| Front | Back |
-| --- | --- |
-| ![Card front: name, title, website, company and links](src/3-12-2026/docs/front.png) | ![Card back: tagline and details rows](src/3-12-2026/docs/back.png) |
-
-The faint line under each card is the hint. It says "Swipe" on touch screens (these shots were taken that way) and "Click" with a mouse.
-
-The code is split into small pieces, each with one job:
-
-| File | Role |
-| --- | --- |
-| `main.tsx`, `App.tsx` | Start React and lay out the page |
-| `data/profile.ts` | The profile text and links, and the types for them. Edit your info here |
-| `hooks/useFlipCard.ts` | Flip state plus the swipe, click and keyboard handlers |
-| `components/ProfileCard.tsx` | The 3D flip container, built from the pieces below |
-| `components/CardFace.tsx` | One side of the card: the paper, shadow, size and `inert` when hidden |
-| `components/CardFront.tsx`, `CardBack.tsx` | The two sides, each filled from a `Profile` prop |
-| `components/DetailRow.tsx` | One label and value row on the back |
-| `components/LineText.tsx` | Plain text or an external link |
-| `components/FlipHint.tsx` | The faint swipe or click hint and the screen reader message |
-| `styles.css` | Tailwind import, the colors, fonts and animations (`@theme`) |
+React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite.config.ts](vite.config.ts) for every page. A React exercise is a normal web exercise whose page has a `<div id="root">` and loads a `.tsx` file. See [3-12-2026](#3-12-2026-react-profile-card) for a full example.
 
 ### Tailwind
 
 [Tailwind CSS](https://tailwindcss.com/) 4 is set up with `@tailwindcss/vite` in [vite.config.ts](vite.config.ts). A page opts in by importing it in its own CSS (`@import "tailwindcss" source("./")`, see [styles.css](src/3-12-2026/styles.css)). The `source("./")` part makes Tailwind scan only that folder, so the other exercises are not affected. There is no `tailwind.config.js`: colors, fonts and animations are declared in `@theme` in the CSS, and become classes like `bg-paper`, `text-ink-soft` and `font-sc`.
 
 Class names are written out in full in the code (never built from pieces like `` `text-${size}` ``), because Tailwind finds classes by scanning the source text.
-
-The card is responsive in two modes. Below 720px wide it is a tall, centered card with normal `rem` text sizes. From 720px up (`min-[720px]:` classes) it becomes the real business-card shape (7:4), and `--spacing` is re-pointed to a container-based unit (`100cqw / 1050`). Utilities like `px-84` and `text-[calc(var(--spacing)*60)]` then mean "84 and 60 pixels of the original 1050px-wide design", so the whole card shrinks together.
 
 ## Editor
 
@@ -183,6 +158,35 @@ Open http://localhost:5173/1-12-2026/ with `pnpm dev`.
 | Media query | `@media (min-width: 640px)` switches the card from a column to a row |
 
 To see it change, press **F12**, then **Ctrl+Shift+M** for the device toolbar, and drag the width across 640px. The image is a `placehold.co` placeholder until the real photo is exported from Figma.
+
+### 3-12-2026: React profile card
+
+Open http://localhost:5173/3-12-2026/ with `pnpm dev`.
+
+A business card for a profile page, with a front and a back. It was designed first in pen.dev ([profile-card.pen](src/3-12-2026/profile-card.pen), reference: [profile-site-concept.png](src/3-12-2026/profile-site-concept.png)), then built with React and Tailwind. Swipe the card sideways (or click it, or press Enter / an arrow key while it is focused) to flip it. A faint hint under the card says how.
+
+| Front | Back |
+| --- | --- |
+| ![Card front: name, title, website, company and links](src/3-12-2026/docs/front.png) | ![Card back: tagline and details rows](src/3-12-2026/docs/back.png) |
+
+The faint line under each card is the hint. It says "Swipe" on touch screens (these shots were taken that way) and "Click" with a mouse.
+
+The code is split into small pieces, each with one job:
+
+| File | Role |
+| --- | --- |
+| `main.tsx`, `App.tsx` | Start React and lay out the page |
+| `data/profile.ts` | The profile text and links, and the types for them. Edit your info here |
+| `hooks/useFlipCard.ts` | Flip state plus the swipe, click and keyboard handlers |
+| `components/ProfileCard.tsx` | The 3D flip container, built from the pieces below |
+| `components/CardFace.tsx` | One side of the card: the paper, shadow, size and `inert` when hidden |
+| `components/CardFront.tsx`, `CardBack.tsx` | The two sides, each filled from a `Profile` prop |
+| `components/DetailRow.tsx` | One label and value row on the back |
+| `components/LineText.tsx` | Plain text or an external link |
+| `components/FlipHint.tsx` | The faint swipe or click hint and the screen reader message |
+| `styles.css` | Tailwind import, the colors, fonts and animations (`@theme`) |
+
+The card is responsive in two modes. Below 720px wide it is a tall, centered card with normal `rem` text sizes. From 720px up (`min-[720px]:` classes) it becomes the real business-card shape (7:4), and `--spacing` is re-pointed to a container-based unit (`100cqw / 1050`). Utilities like `px-84` and `text-[--spacing(60)]` then mean "84 and 60 pixels of the original 1050px-wide design", so the whole card shrinks together.
 
 ## Tooling
 
