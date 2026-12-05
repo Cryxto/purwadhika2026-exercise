@@ -1,0 +1,44 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --color-paper: #edece8;
+  --color-ink: #1c1c1c;
+  --color-ink-soft: #5e5d59;
+  --color-board: #141414;
+  --color-hint: #8a8984;
+
+  --font-sc: "Cormorant SC", serif;
+  --font-text: "Cormorant Garamond", serif;
+
+  --animate-hint-in: hint-in 1.2s ease 1.5s forwards;
+  --animate-nudge-left: nudge-left 2.6s ease-in-out 2.7s infinite;
+  --animate-nudge-right: nudge-right 2.6s ease-in-out 2.7s infinite;
+
+  @keyframes hint-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes nudge-left {
+    0%,
+    60%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(-0.35em);
+    }
+  }
+
+  @keyframes nudge-right {
+    0%,
+    60%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(0.35em);
+    }
+  }
+}
