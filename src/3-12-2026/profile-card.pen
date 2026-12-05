@@ -1,0 +1,618 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "PB71n",
+          "x": 0,
+          "y": 0,
+          "name": "Profile Card Board",
+          "fill": "$board",
+          "gap": 120,
+          "padding": 120,
+          "children": [
+            {
+              "type": "frame",
+              "id": "u4Y3u",
+              "name": "Card Front",
+              "clip": true,
+              "width": 1050,
+              "height": 600,
+              "fill": "$paper",
+              "cornerRadius": 6,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000080",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 56
+              },
+              "layout": "vertical",
+              "padding": [
+                72,
+                84,
+                64,
+                84
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Rw7oT",
+                  "name": "Front Top Row",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ofG4l",
+                      "name": "Website",
+                      "fill": "$ink",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "cryxto.my.id",
+                      "fontFamily": "$font-card",
+                      "fontSize": 34,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fNvkg",
+                      "name": "Company Block",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CIbcJ",
+                          "name": "Company",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "content": "Datapinter.com",
+                          "fontFamily": "$font-card",
+                          "fontSize": 40,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HVq2r",
+                          "name": "Company Focus",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "content": "Backend, Infrastructure & DevOps",
+                          "fontFamily": "$font-card",
+                          "fontSize": 22,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eBiU6",
+                  "name": "Front Identity",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZzpiB",
+                      "name": "Full Name",
+                      "fill": "$ink",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "Yohanes Bagas Ari WIDATAMA",
+                      "textAlign": "center",
+                      "fontFamily": "$font-card",
+                      "fontSize": 60,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ADxFA",
+                      "name": "Job Title",
+                      "fill": "$ink",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "Fullstack Developer",
+                      "fontFamily": "$font-card",
+                      "fontSize": 42,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "n6UVp",
+                  "name": "Front Links Row",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XJiq4",
+                      "name": "Links",
+                      "fill": "$ink",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "github.com/Cryxto   ·   linkedin.com/in/yohanes-bagas-ari-widatama",
+                      "fontFamily": "$font-card",
+                      "fontSize": 26,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Hf87h",
+              "name": "Card Back",
+              "clip": true,
+              "width": 1050,
+              "height": 600,
+              "fill": "$paper",
+              "cornerRadius": 6,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000080",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 56
+              },
+              "layout": "vertical",
+              "gap": 22,
+              "padding": [
+                64,
+                84
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vSUgf",
+                  "name": "Back Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kvHzb",
+                      "name": "Handle",
+                      "fill": "$ink",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "Cryxto",
+                      "fontFamily": "$font-card",
+                      "fontSize": 46,
+                      "fontWeight": "600",
+                      "letterSpacing": 3
+                    },
+                    {
+                      "type": "text",
+                      "id": "wHJcp",
+                      "name": "Role",
+                      "fill": "$ink-soft",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFB3",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        }
+                      },
+                      "content": "Fullstack Developer",
+                      "fontFamily": "$font-card",
+                      "fontSize": 26,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "c4aEf2",
+                  "name": "Header Rule",
+                  "fill": "$hairline",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "text",
+                  "id": "SxD0j",
+                  "name": "Tagline",
+                  "fill": "$ink",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#FFFFFFB3",
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    }
+                  },
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Passionate about backend development, infrastructure, and devops, also interested in full-stack development too.",
+                  "lineHeight": 1.3,
+                  "fontFamily": "$font-text",
+                  "fontSize": 30,
+                  "fontWeight": "500",
+                  "fontStyle": "italic"
+                },
+                {
+                  "type": "frame",
+                  "id": "pPCAh",
+                  "name": "Back Details",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "y5McI",
+                      "name": "Now Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uXHx0",
+                          "name": "Now Label",
+                          "fill": "$ink-soft",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": 150,
+                          "content": "Now",
+                          "fontFamily": "$font-card",
+                          "fontSize": 23,
+                          "fontWeight": "600",
+                          "letterSpacing": 2
+                        },
+                        {
+                          "type": "text",
+                          "id": "SCP5X",
+                          "name": "Now Value",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Fullstack Software Developer at Datapinter.com, since Oct 2024",
+                          "fontFamily": "$font-text",
+                          "fontSize": 26,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "N6qvY8",
+                      "name": "Stack Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qjHCi",
+                          "name": "Stack Label",
+                          "fill": "$ink-soft",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": 150,
+                          "content": "Stack",
+                          "fontFamily": "$font-card",
+                          "fontSize": 23,
+                          "fontWeight": "600",
+                          "letterSpacing": 2
+                        },
+                        {
+                          "type": "text",
+                          "id": "F8ceA",
+                          "name": "Stack Value",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "TypeScript, Effect, React, Node.js, PostgreSQL, Docker",
+                          "fontFamily": "$font-text",
+                          "fontSize": 26,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G9CC5",
+                      "name": "Study Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JV7pz",
+                          "name": "Study Label",
+                          "fill": "$ink-soft",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": 150,
+                          "content": "Study",
+                          "fontFamily": "$font-card",
+                          "fontSize": 23,
+                          "fontWeight": "600",
+                          "letterSpacing": 2
+                        },
+                        {
+                          "type": "text",
+                          "id": "W0u1rm",
+                          "name": "Study Value",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Informatics Engineering, Universitas Esa Unggul (Cum Laude)",
+                          "fontFamily": "$font-text",
+                          "fontSize": 26,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VHQCL",
+                      "name": "Site Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c9jCf",
+                          "name": "Site Label",
+                          "fill": "$ink-soft",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": 150,
+                          "content": "Site",
+                          "fontFamily": "$font-card",
+                          "fontSize": 23,
+                          "fontWeight": "600",
+                          "letterSpacing": 2
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZjUox",
+                          "name": "Site Value",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "cryxto.my.id  (portfolio and blog)",
+                          "fontFamily": "$font-text",
+                          "fontSize": 26,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B8t75e",
+                      "name": "Online Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e1iNBU",
+                          "name": "Online Label",
+                          "fill": "$ink-soft",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": 150,
+                          "content": "Online",
+                          "fontFamily": "$font-card",
+                          "fontSize": 23,
+                          "fontWeight": "600",
+                          "letterSpacing": 2
+                        },
+                        {
+                          "type": "text",
+                          "id": "kYag1",
+                          "name": "Online Value",
+                          "fill": "$ink",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#FFFFFFB3",
+                            "offset": {
+                              "x": 0,
+                              "y": 1
+                            }
+                          },
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "github.com/Cryxto\nlinkedin.com/in/yohanes-bagas-ari-widatama",
+                          "fontFamily": "$font-text",
+                          "fontSize": 26,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "paper": {
+      "type": "color",
+      "value": "#EDECE8"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1C1C1C"
+    },
+    "ink-soft": {
+      "type": "color",
+      "value": "#5E5D59"
+    },
+    "hairline": {
+      "type": "color",
+      "value": "#1C1C1C40"
+    },
+    "board": {
+      "type": "color",
+      "value": "#141414"
+    },
+    "font-card": {
+      "type": "string",
+      "value": "Cormorant SC"
+    },
+    "font-text": {
+      "type": "string",
+      "value": "Cormorant Garamond"
+    }
+  },
+  "fileToken": "32479255-9583-4966-a31a-c82f22796f76"
+}
