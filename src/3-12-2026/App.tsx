@@ -1,13 +1,10 @@
-import { useState } from "react";
+import { ProfileCard } from "./components/ProfileCard";
+import { profile } from "./data/profile";
 
 export function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <main>
-      <h1>Hello React</h1>
-      <p>You clicked {count} times.</p>
-      <button onClick={() => setCount(count + 1)}>Click me</button>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-7 bg-board px-4 py-6 font-text text-[#d8d7d2]">
+      <ProfileCard profile={profile} />
     </main>
   );
 }

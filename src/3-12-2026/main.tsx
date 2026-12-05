@@ -1,16 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { Option } from "effect";
+import "./styles.css";
 
-const root = Option.fromNullOr(document.getElementById("root"));
+const root = document.getElementById("root");
 
-Option.match(root, {
-  onNone: () => "No root component provided!",
-  onSome: (r) =>
-    createRoot(r).render(
-      <StrictMode>
-        <App />
-      </StrictMode>,
-    ),
-});
+if (root === null) {
+  throw new Error("Missing #root element in index.html");
+}
+
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
