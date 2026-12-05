@@ -63,6 +63,12 @@ React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite
 
 Open it at http://localhost:5173/3-12-2026/. Swipe the card sideways (or click it, or press Enter / an arrow key while it is focused) to flip it. A faint hint under the card says how. Saving a file updates the page without a full reload.
 
+| Front | Back |
+| --- | --- |
+| ![Card front: name, title, website, company and links](src/3-12-2026/docs/front.png) | ![Card back: tagline and details rows](src/3-12-2026/docs/back.png) |
+
+The faint line under each card is the hint. It says "Swipe" on touch screens (these shots were taken that way) and "Click" with a mouse.
+
 The code is split into small pieces, each with one job:
 
 | File | Role |
