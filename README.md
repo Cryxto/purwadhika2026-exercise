@@ -59,15 +59,32 @@ Name the entry file `server.ts` anywhere under `src/`. `pnpm build:api` builds `
 
 ### React
 
-React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite.config.ts](vite.config.ts) for every page. A React exercise is a normal web exercise whose page has a `<div id="root">` and loads a `.tsx` file. [src/3-12-2026/](src/3-12-2026/) is the starter:
+React 19 and `@vitejs/plugin-react` are installed, and the plugin is on in [vite.config.ts](vite.config.ts) for every page. A React exercise is a normal web exercise whose page has a `<div id="root">` and loads a `.tsx` file. [src/3-12-2026/](src/3-12-2026/) is the first one, a profile business card with a design made in pen.dev ([profile-card.pen](src/3-12-2026/profile-card.pen), reference: [profile-site-concept.png](src/3-12-2026/profile-site-concept.png)).
+
+Open it at http://localhost:5173/3-12-2026/. Swipe the card sideways (or click it, or press Enter / an arrow key while it is focused) to flip it. A faint hint under the card says how. Saving a file updates the page without a full reload.
+
+The code is split into small pieces, each with one job:
 
 | File | Role |
 | --- | --- |
-| `index.html` | The empty `#root` element and the `<script>` that loads `main.tsx` |
-| `main.tsx` | Starts React: `createRoot(root).render(<App />)` |
-| `App.tsx` | The first component, a counter using `useState` |
+| `main.tsx`, `App.tsx` | Start React and lay out the page |
+| `data/profile.ts` | The profile text and links, and the types for them. Edit your info here |
+| `hooks/useFlipCard.ts` | Flip state plus the swipe, click and keyboard handlers |
+| `components/ProfileCard.tsx` | The 3D flip container, built from the pieces below |
+| `components/CardFace.tsx` | One side of the card: the paper, shadow, size and `inert` when hidden |
+| `components/CardFront.tsx`, `CardBack.tsx` | The two sides, each filled from a `Profile` prop |
+| `components/DetailRow.tsx` | One label and value row on the back |
+| `components/LineText.tsx` | Plain text or an external link |
+| `components/FlipHint.tsx` | The faint swipe or click hint and the screen reader message |
+| `styles.css` | Tailwind import, the colors, fonts and animations (`@theme`) |
 
-Open it at http://localhost:5173/3-12-2026/. Saving a file updates the page without a full reload.
+### Tailwind
+
+[Tailwind CSS](https://tailwindcss.com/) 4 is set up with `@tailwindcss/vite` in [vite.config.ts](vite.config.ts). A page opts in by importing it in its own CSS (`@import "tailwindcss" source("./")`, see [styles.css](src/3-12-2026/styles.css)). The `source("./")` part makes Tailwind scan only that folder, so the other exercises are not affected. There is no `tailwind.config.js`: colors, fonts and animations are declared in `@theme` in the CSS, and become classes like `bg-paper`, `text-ink-soft` and `font-sc`.
+
+Class names are written out in full in the code (never built from pieces like `` `text-${size}` ``), because Tailwind finds classes by scanning the source text.
+
+The card is responsive in two modes. Below 720px wide it is a tall, centered card with normal `rem` text sizes. From 720px up (`min-[720px]:` classes) it becomes the real business-card shape (7:4), and `--spacing` is re-pointed to a container-based unit (`100cqw / 1050`). Utilities like `px-84` and `text-[calc(var(--spacing)*60)]` then mean "84 and 60 pixels of the original 1050px-wide design", so the whole card shrinks together.
 
 ## Editor
 
@@ -84,7 +101,7 @@ Open it at http://localhost:5173/3-12-2026/. Saving a file updates the page with
 | `src/19-11-2026/` | TypeScript and Promise exercises (TS) with the slide screenshots |
 | `src/26-11-2026/` | HTML and CSS: a blog preview card, plus a web component experiment |
 | `src/1-12-2026/` | Responsive design: a product preview card (Figma design screenshots included) |
-| `src/3-12-2026/` | React starter (Vite + React 19, TSX) |
+| `src/3-12-2026/` | React (Vite + React 19, TSX): a flip-card profile business card, with its pen.dev design |
 | `src/demo/` | Example web page and Effect API sharing one schema |
 
 ### 5-11-2026: Array and function exercises
@@ -165,4 +182,5 @@ To see it change, press **F12**, then **Ctrl+Shift+M** for the device toolbar, a
 
 - TypeScript 7 with `strict`, `noUncheckedIndexedAccess` and bundler module resolution (see [tsconfig.json](tsconfig.json))
 - Vite, tsdown, tsx and Effect v4
+- React 19 and Tailwind CSS 4 for the React pages
 - [@faker-js/faker](https://fakerjs.dev/) for seed data
