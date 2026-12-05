@@ -1,5 +1,6 @@
 import { globSync } from "node:fs";
 import { resolve } from "node:path";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -7,8 +8,9 @@ const root = resolve(import.meta.dirname, "src");
 
 export default defineConfig({
   root,
-  // Compiles .tsx/.jsx and adds fast refresh (edits show up without losing state).
-  plugins: [react()],
+  // react(): compiles .tsx/.jsx and adds fast refresh. tailwindcss(): only generates CSS for pages that
+  // `@import "tailwindcss"`, so the other exercises are not affected.
+  plugins: [tailwindcss(), react()],
   // Multi-page app: every folder under `src/` with an `index.html` is a page.
   appType: "mpa",
   server: {
