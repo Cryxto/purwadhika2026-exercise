@@ -1,1 +1,42 @@
 @import "tailwindcss" source("./");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --t-page: #fafafa;
+  --t-card: #ffffff;
+  --t-ink: #494c6b;
+  --t-done: #d1d2da;
+  --t-muted: #9495a5;
+  --t-line: #e3e4f1;
+  --t-shadow: rgb(194 195 214 / 0.5);
+}
+
+.dark {
+  --t-page: #171823;
+  --t-card: #25273d;
+  --t-ink: #c8cbe7;
+  --t-done: #4d5067;
+  --t-muted: #767992;
+  --t-line: #393a4b;
+  --t-shadow: rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --font-sans: "Josefin Sans", sans-serif;
+
+  --color-page: var(--t-page);
+  --color-card: var(--t-card);
+  --color-ink: var(--t-ink);
+  --color-done: var(--t-done);
+  --color-muted: var(--t-muted);
+  --color-line: var(--t-line);
+
+  --shadow-card: 0 35px 50px -15px var(--t-shadow);
+}
+
+@theme {
+  --color-accent: #3a7cfd;
+  --color-check-from: #55ddff;
+  --color-check-to: #c058f3;
+}
