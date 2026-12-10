@@ -12,10 +12,10 @@ export function TodoInput({ todo }: { readonly todo: TodoItem }) {
           defaultChecked={todo.status === "complete"}
           className="peer sr-only"
         />
-        <span className="grid size-5 shrink-0 place-items-center rounded-full border border-line group-hover/row:border-check-to peer-focus-visible:ring-2 peer-focus-visible:ring-accent group-has-[:checked]/row:border-transparent group-has-[:checked]/row:bg-linear-to-br group-has-[:checked]/row:from-check-from group-has-[:checked]/row:to-check-to md:size-6">
-          <IconCheck className="hidden size-3 text-white group-has-[:checked]/row:block md:size-3.5" />
+        <span className="grid size-5 shrink-0 place-items-center rounded-full border border-line group-hover/row:border-check-to peer-focus-visible:ring-2 peer-focus-visible:ring-accent group-has-checked/row:border-transparent group-has-checked/row:bg-linear-to-br group-has-checked/row:from-check-from group-has-checked/row:to-check-to md:size-6">
+          <IconCheck className="hidden size-3 text-white group-has-checked/row:block md:size-3.5" />
         </span>
-        <span className="min-w-0 text-xs tracking-[-0.17px] text-ink group-has-[:checked]/row:text-done group-has-[:checked]/row:line-through md:text-lg md:tracking-[-0.25px]">
+        <span className="min-w-0 text-xs tracking-[-0.17px] text-ink group-has-checked/row:text-done group-has-checked/row:line-through md:text-lg md:tracking-[-0.25px]">
           {todo.text}
         </span>
       </label>
@@ -24,7 +24,7 @@ export function TodoInput({ todo }: { readonly todo: TodoItem }) {
         aria-label={`Delete ${todo.text}`}
         className="ml-4 shrink-0 cursor-pointer text-muted hover:text-ink focus-visible:opacity-100 md:opacity-0 md:group-hover/item:opacity-100"
       >
-        <IconCross className="size-4 md:size-[18px]" />
+        <IconCross className="size-4 md:size-4.5" />
       </button>
     </li>
   );
