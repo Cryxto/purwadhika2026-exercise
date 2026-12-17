@@ -2,9 +2,14 @@ import type { TodoFilter, TodoItem } from "../contracts/todo";
 import { TodoFooter } from "./TodoFooter";
 import { TodoListInput } from "./TodoListInput";
 
-type Props = { readonly todos: readonly TodoItem[]; readonly filter: TodoFilter };
+type Props = {
+  readonly todos: readonly TodoItem[];
+  readonly filter: TodoFilter;
+  readonly onToggle: (id: string) => void;
+  readonly onDelete: (id: string) => void;
+};
 
-export function TodoCard({ todos, filter }: Props) {
+export function TodoCard({ todos, filter, onToggle, onDelete }: Props) {
   const itemsLeft = todos.filter((todo) => todo.status === "active").length;
 
   return (
@@ -12,7 +17,7 @@ export function TodoCard({ todos, filter }: Props) {
       aria-label="Todo list"
       className="mt-4 overflow-hidden rounded-[5px] bg-card shadow-card md:mt-6"
     >
-      <TodoListInput todos={todos} />
+      <TodoListInput todos={todos} onToggle={onToggle} onDelete={onDelete} />
       <TodoFooter itemsLeft={itemsLeft} filter={filter} />
     </section>
   );

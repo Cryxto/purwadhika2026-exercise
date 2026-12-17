@@ -8,7 +8,16 @@ import { useTodos } from "./hooks/useTodos";
 // https://play.tailwindcss.com/XjiqLt4dSm
 
 export function App() {
-  const { todos, addTodo } = useTodos();
+  const { todos, addTodo, toggleTodo, removeTodo } = useTodos();
 
-  return <TodoPage theme="light" todos={todos} filter="all" onAdd={addTodo} />;
+  return (
+    <TodoPage
+      theme="light"
+      todos={todos}
+      filter="all"
+      onAdd={addTodo}
+      onToggle={toggleTodo}
+      onDelete={removeTodo}
+    />
+  );
 }

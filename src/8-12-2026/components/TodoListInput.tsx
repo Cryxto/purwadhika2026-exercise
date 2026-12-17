@@ -1,11 +1,17 @@
 import type { TodoItem } from "../contracts/todo";
 import { TodoInput } from "./TodoInput";
 
-export function TodoListInput({ todos }: { readonly todos: readonly TodoItem[] }) {
+type Props = {
+  readonly todos: readonly TodoItem[];
+  readonly onToggle: (id: string) => void;
+  readonly onDelete: (id: string) => void;
+};
+
+export function TodoListInput({ todos, onToggle, onDelete }: Props) {
   return (
     <ul>
       {todos.map((todo) => (
-        <TodoInput todo={todo} key={todo.id} />
+        <TodoInput todo={todo} key={todo.id} onToggle={onToggle} onDelete={onDelete} />
       ))}
     </ul>
   );
