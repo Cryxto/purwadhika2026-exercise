@@ -1,5 +1,5 @@
 import { TodoPage } from "./components/TodoPage";
-import { useTodos } from "./hooks/useTodos";
+import { TodoProvider } from "./context/TodoContext";
 
 // https://www.figma.com/design/CxBIpLb2atLLuILkIrtrwb/todo-app?node-id=0-1&p=f
 
@@ -8,30 +8,9 @@ import { useTodos } from "./hooks/useTodos";
 // https://play.tailwindcss.com/XjiqLt4dSm
 
 export function App() {
-  const {
-    todos,
-    itemsLeft,
-    filter,
-    setFilter,
-    addTodo,
-    toggleTodo,
-    editTodo,
-    removeTodo,
-    clearCompleted,
-  } = useTodos();
-
   return (
-    <TodoPage
-      theme="light"
-      todos={todos}
-      filter={filter}
-      itemsLeft={itemsLeft}
-      onAdd={addTodo}
-      onToggle={toggleTodo}
-      onEdit={editTodo}
-      onDelete={removeTodo}
-      onFilterChange={setFilter}
-      onClearCompleted={clearCompleted}
-    />
+    <TodoProvider>
+      <TodoPage theme="light" />
+    </TodoProvider>
   );
 }

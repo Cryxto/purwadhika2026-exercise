@@ -1,14 +1,14 @@
 import { useState, type SubmitEvent } from "react";
+import { useTodoDispatch } from "../context/TodoContext";
 
-type Props = { readonly onAdd: (text: string) => void };
-
-export function TodoForm({ onAdd }: Props) {
+export function TodoForm() {
+  const dispatch = useTodoDispatch();
   const [text, setText] = useState("");
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (text.trim() === "") return;
-    onAdd(text);
+    dispatch({ type: "add", text });
     setText("");
   };
 

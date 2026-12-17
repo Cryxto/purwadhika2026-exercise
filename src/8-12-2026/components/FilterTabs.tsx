@@ -1,3 +1,4 @@
+import { useTodoDispatch, useTodoState } from "../context/TodoContext";
 import type { TodoFilter } from "../contracts/todo";
 
 const filters: readonly { readonly value: TodoFilter; readonly label: string }[] = [
@@ -6,9 +7,10 @@ const filters: readonly { readonly value: TodoFilter; readonly label: string }[]
   { value: "completed", label: "Completed" },
 ];
 
-type Props = { readonly current: TodoFilter; readonly onChange: (filter: TodoFilter) => void };
+export function FilterTabs() {
+  const { filter: current } = useTodoState();
+  const dispatch = useTodoDispatch();
 
-export function FilterTabs({ current, onChange }: Props) {
   return (
     <nav aria-label="Filter todos">
       <ul className="flex gap-5 text-sm font-bold tracking-[-0.19px]">
@@ -17,7 +19,7 @@ export function FilterTabs({ current, onChange }: Props) {
             <button
               type="button"
               aria-pressed={filter.value === current}
-              onClick={() => onChange(filter.value)}
+              onClick={() => dispatch({ type: "setFilter", filter: filter.value })}
               className={
                 filter.value === current
                   ? "cursor-pointer text-accent"

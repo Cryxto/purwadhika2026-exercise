@@ -1,15 +1,10 @@
 import { useRef, useState } from "react";
+import { useTodoDispatch } from "../context/TodoContext";
 import type { TodoItem } from "../contracts/todo";
 import { IconCheck, IconCross } from "./icons";
 
-type Props = {
-  readonly todo: TodoItem;
-  readonly onToggle: (id: string) => void;
-  readonly onEdit: (id: string, text: string) => void;
-  readonly onDelete: (id: string) => void;
-};
-
-export function TodoInput({ todo, onToggle, onEdit, onDelete }: Props) {
+export function TodoInput({ todo }: { readonly todo: TodoItem }) {
+  const dispatch = useTodoDispatch();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(todo.text);
   // Escape unmounts the field, which can still fire a blur; this stops that blur from saving.
@@ -23,7 +18,7 @@ export function TodoInput({ todo, onToggle, onEdit, onDelete }: Props) {
 
   const finishEditing = () => {
     setEditing(false);
-    if (!cancelled.current) onEdit(todo.id, draft);
+    if (!cancelled.current) dispatch({ type: "edit", id: todo.id, text: draft });
   };
 
   return (
@@ -34,7 +29,7 @@ export function TodoInput({ todo, onToggle, onEdit, onDelete }: Props) {
           name="todo"
           id={todo.id}
           checked={todo.status === "complete"}
-          onChange={() => onToggle(todo.id)}
+          onChange={() => dispatch({ type: "toggle", id: todo.id })}
           className="peer sr-only"
         />
         <span className="grid size-5 shrink-0 place-items-center rounded-full border border-line group-hover/row:border-check-to peer-focus-visible:ring-2 peer-focus-visible:ring-accent group-has-checked/row:border-transparent group-has-checked/row:bg-linear-to-br group-has-checked/row:from-check-from group-has-checked/row:to-check-to md:size-6">
@@ -70,7 +65,7 @@ export function TodoInput({ todo, onToggle, onEdit, onDelete }: Props) {
       <button
         type="button"
         aria-label={`Delete ${todo.text}`}
-        onClick={() => onDelete(todo.id)}
+        onClick={() => dispatch({ type: "remove", id: todo.id })}
         className="ml-4 shrink-0 cursor-pointer text-muted hover:text-ink focus-visible:opacity-100 md:opacity-0 md:group-hover/item:opacity-100"
       >
         <IconCross className="size-4 md:size-4.5" />

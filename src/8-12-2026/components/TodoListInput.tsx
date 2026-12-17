@@ -1,24 +1,14 @@
-import type { TodoItem } from "../contracts/todo";
+import { useTodoState } from "../context/TodoContext";
+import { selectVisibleTodos } from "../reducers/todoReducer";
 import { TodoInput } from "./TodoInput";
 
-type Props = {
-  readonly todos: readonly TodoItem[];
-  readonly onToggle: (id: string) => void;
-  readonly onEdit: (id: string, text: string) => void;
-  readonly onDelete: (id: string) => void;
-};
+export function TodoListInput() {
+  const todos = selectVisibleTodos(useTodoState());
 
-export function TodoListInput({ todos, onToggle, onEdit, onDelete }: Props) {
   return (
     <ul>
       {todos.map((todo) => (
-        <TodoInput
-          todo={todo}
-          key={todo.id}
-          onToggle={onToggle}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
+        <TodoInput todo={todo} key={todo.id} />
       ))}
     </ul>
   );
