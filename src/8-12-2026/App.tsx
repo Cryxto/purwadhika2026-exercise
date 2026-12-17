@@ -7,6 +7,7 @@ import { TodoProvider } from "./context/TodoContext";
 // Insight
 // https://play.tailwindcss.com/T5zcKz4Abu
 // https://play.tailwindcss.com/XjiqLt4dSm
+//https://stackblitz.com/edit/vitejs-vite-2adr8tw5?file=src%2Fstore%2Fapp.tsx
 
 export function App() {
   return (
