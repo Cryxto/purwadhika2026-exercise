@@ -8,15 +8,29 @@ type Props = {
   readonly theme: TodoTheme;
   readonly todos: readonly TodoItem[];
   readonly filter: TodoFilter;
+  readonly itemsLeft: number;
   readonly onAdd: (text: string) => void;
   readonly onToggle: (id: string) => void;
   readonly onEdit: (id: string, text: string) => void;
   readonly onDelete: (id: string) => void;
+  readonly onFilterChange: (filter: TodoFilter) => void;
+  readonly onClearCompleted: () => void;
 };
 
 const page = "relative min-h-dvh bg-page font-sans text-ink";
 
-export function TodoPage({ theme, todos, filter, onAdd, onToggle, onEdit, onDelete }: Props) {
+export function TodoPage({
+  theme,
+  todos,
+  filter,
+  itemsLeft,
+  onAdd,
+  onToggle,
+  onEdit,
+  onDelete,
+  onFilterChange,
+  onClearCompleted,
+}: Props) {
   return (
     <div className={theme === "dark" ? `dark ${page}` : page}>
       <div
@@ -34,13 +48,16 @@ export function TodoPage({ theme, todos, filter, onAdd, onToggle, onEdit, onDele
         <TodoCard
           todos={todos}
           filter={filter}
+          itemsLeft={itemsLeft}
           onToggle={onToggle}
           onEdit={onEdit}
           onDelete={onDelete}
+          onFilterChange={onFilterChange}
+          onClearCompleted={onClearCompleted}
         />
 
         <div className="mt-4 flex h-12 items-center justify-center rounded-[5px] bg-card shadow-card md:hidden">
-          <FilterTabs current={filter} />
+          <FilterTabs current={filter} onChange={onFilterChange} />
         </div>
 
         <p className="mt-10 text-center text-sm tracking-[-0.19px] text-muted">
