@@ -1,4 +1,4 @@
-import { createContext, use, useEffect, useState, type ReactNode } from "react";
+import { createContext, use, useState, type ReactNode } from "react";
 import type { TodoTheme } from "../contracts/todo";
 
 type ThemeValue = { readonly theme: TodoTheme; readonly toggleTheme: () => void };
@@ -18,17 +18,23 @@ function readStoredTheme(): TodoTheme {
   }
 }
 
+// Only an explicit toggle is saved, so a visitor who never chose keeps following their system.
+function storeTheme(theme: TodoTheme) {
+  try {
+    localStorage.setItem(storageKey, theme);
+  } catch {
+    // Not persisting is fine; the toggle still works for this visit.
+  }
+}
+
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
   const [theme, setTheme] = useState<TodoTheme>(readStoredTheme);
-  const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, theme);
-    } catch {
-      // Not persisting is fine; the toggle still works for this visit.
-    }
-  }, [theme]);
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    storeTheme(next);
+  };
 
   return <ThemeContext value={{ theme, toggleTheme }}>{children}</ThemeContext>;
 }
