@@ -7,15 +7,21 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 
 const storageKey = "todo-theme";
 
-// localStorage can throw (blocked storage, private mode), and holds whatever was last written,
-// so fall back to light unless it is exactly a known theme.
-function readStoredTheme(): TodoTheme {
+function systemTheme(): TodoTheme {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+// A saved choice wins. localStorage can throw (blocked storage, private mode) and holds whatever
+// was last written, so anything but exactly "light" or "dark" counts as no choice yet and the
+// system preference decides.
+function readInitialTheme(): TodoTheme {
   try {
     const stored = localStorage.getItem(storageKey);
-    return stored === "dark" ? "dark" : "light";
+    if (stored === "light" || stored === "dark") return stored;
   } catch {
-    return "light";
+    // Fall through to the system preference.
   }
+  return systemTheme();
 }
 
 // Only an explicit toggle is saved, so a visitor who never chose keeps following their system.
@@ -28,7 +34,7 @@ function storeTheme(theme: TodoTheme) {
 }
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
-  const [theme, setTheme] = useState<TodoTheme>(readStoredTheme);
+  const [theme, setTheme] = useState<TodoTheme>(readInitialTheme);
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
