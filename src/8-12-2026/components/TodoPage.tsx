@@ -8,11 +8,12 @@ type Props = {
   readonly theme: TodoTheme;
   readonly todos: readonly TodoItem[];
   readonly filter: TodoFilter;
+  readonly onAdd: (text: string) => void;
 };
 
 const page = "relative min-h-dvh bg-page font-sans text-ink";
 
-export function TodoPage({ theme, todos, filter }: Props) {
+export function TodoPage({ theme, todos, filter, onAdd }: Props) {
   return (
     <div className={theme === "dark" ? `dark ${page}` : page}>
       <div
@@ -24,7 +25,7 @@ export function TodoPage({ theme, todos, filter }: Props) {
         <TodoHeader theme={theme} />
 
         <div className="mt-8 md:mt-13.25">
-          <TodoForm />
+          <TodoForm onAdd={onAdd} />
         </div>
 
         <TodoCard todos={todos} filter={filter} />
