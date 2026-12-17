@@ -1,14 +1,14 @@
-import type { TodoTheme } from "../contracts/todo";
+import { useTheme } from "../context/ThemeContext";
 import { FilterTabs } from "./FilterTabs";
 import { TodoCard } from "./TodoCard";
 import { TodoForm } from "./TodoForm";
 import { TodoHeader } from "./TodoHeader";
 
-type Props = { readonly theme: TodoTheme };
-
 const page = "relative min-h-dvh bg-page font-sans text-ink";
 
-export function TodoPage({ theme }: Props) {
+export function TodoPage() {
+  const { theme } = useTheme();
+
   return (
     <div className={theme === "dark" ? `dark ${page}` : page}>
       <div
@@ -17,7 +17,7 @@ export function TodoPage({ theme }: Props) {
       />
 
       <main className="relative mx-auto w-full max-w-135 px-6 pt-12 pb-10 md:px-0 md:pt-16.75">
-        <TodoHeader theme={theme} />
+        <TodoHeader />
 
         <div className="mt-8 md:mt-13.25">
           <TodoForm />

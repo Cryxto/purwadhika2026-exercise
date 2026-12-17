@@ -1,4 +1,5 @@
 import { TodoPage } from "./components/TodoPage";
+import { ThemeProvider } from "./context/ThemeContext";
 import { TodoProvider } from "./context/TodoContext";
 
 // https://www.figma.com/design/CxBIpLb2atLLuILkIrtrwb/todo-app?node-id=0-1&p=f
@@ -9,8 +10,10 @@ import { TodoProvider } from "./context/TodoContext";
 
 export function App() {
   return (
-    <TodoProvider>
-      <TodoPage theme="light" />
-    </TodoProvider>
+    <ThemeProvider>
+      <TodoProvider>
+        <TodoPage />
+      </TodoProvider>
+    </ThemeProvider>
   );
 }
