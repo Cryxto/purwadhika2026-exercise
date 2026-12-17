@@ -8,6 +8,7 @@ import { TodoProvider } from "./context/TodoContext";
 // https://play.tailwindcss.com/T5zcKz4Abu
 // https://play.tailwindcss.com/XjiqLt4dSm
 //https://stackblitz.com/edit/vitejs-vite-2adr8tw5?file=src%2Fstore%2Fapp.tsx
+//https://react-state-mgmt-examples.pages.dev/zustand
 
 export function App() {
   return (
