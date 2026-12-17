@@ -10,12 +10,13 @@ type Props = {
   readonly filter: TodoFilter;
   readonly onAdd: (text: string) => void;
   readonly onToggle: (id: string) => void;
+  readonly onEdit: (id: string, text: string) => void;
   readonly onDelete: (id: string) => void;
 };
 
 const page = "relative min-h-dvh bg-page font-sans text-ink";
 
-export function TodoPage({ theme, todos, filter, onAdd, onToggle, onDelete }: Props) {
+export function TodoPage({ theme, todos, filter, onAdd, onToggle, onEdit, onDelete }: Props) {
   return (
     <div className={theme === "dark" ? `dark ${page}` : page}>
       <div
@@ -30,7 +31,13 @@ export function TodoPage({ theme, todos, filter, onAdd, onToggle, onDelete }: Pr
           <TodoForm onAdd={onAdd} />
         </div>
 
-        <TodoCard todos={todos} filter={filter} onToggle={onToggle} onDelete={onDelete} />
+        <TodoCard
+          todos={todos}
+          filter={filter}
+          onToggle={onToggle}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
 
         <div className="mt-4 flex h-12 items-center justify-center rounded-[5px] bg-card shadow-card md:hidden">
           <FilterTabs current={filter} />
